@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Mes offres</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h1 id="poste">Chargement…</h1>
+  <p id="entreprise"></p>
+  <div id="actions" hidden>
+    <button id="remplir" class="principal">Remplir le formulaire</button>
+    <button id="copier">Copier la lettre</button>
+  </div>
+  <p id="message" role="status"></p>
+  <div id="reste" hidden>
+    <h2>À compléter toi-même</h2>
+    <ul id="liste"></ul>
+  </div>
+  <dl id="rappel" hidden></dl>
+  <script src="remplir.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

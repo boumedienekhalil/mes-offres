@@ -1,0 +1,97 @@
+header { background: var(--marine); color: #fff; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 32px; padding: 0 24px; }
+h1 { font-size: 22px; font-weight: 700; margin: 12px 0; }
+nav { display: flex; flex-wrap: wrap; }
+nav button { background: none; border: 0; border-bottom: 4px solid transparent; color: #d5e2ef; padding: 14px 14px 10px; cursor: pointer; }
+nav button.actif { color: #fff; border-color: var(--jaune); font-weight: 600; }
+.compte { background: var(--jaune); color: var(--encre); border-radius: 10px; padding: 0 8px; font-size: 14px; font-weight: 600; }
+.compte.neutre { background: #ffffff2b; color: #fff; }
+.bandeau { margin: 0; padding: 10px 24px; background: #dff0e7; color: #0f5134; }
+.bandeau.erreur { background: #f9e1df; color: #7d211d; }
+
+button:not(nav button, .offre), .bouton { display: inline-block; background: #fff; border: 1px solid #8fa3b7; border-radius: 6px; padding: 8px 14px; cursor: pointer; text-decoration: none; color: var(--encre); }
+button:not(nav button, .offre):hover, .bouton:hover { border-color: var(--marine); }
+button.principal.principal.principal, .bouton.principal { background: var(--bleu); border-color: var(--bleu); color: #fff; }
+button:disabled { opacity: .6; cursor: default; }
+input, select { background: #fff; border: 1px solid #8fa3b7; border-radius: 6px; padding: 8px 10px; min-width: 0; }
+a { color: var(--bleu); }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+.sous { color: var(--discret); font-size: 14px; }
+.vide { padding: 32px 20px; color: var(--discret); }
+
+.offres { display: grid; grid-template-columns: minmax(340px, 430px) 1fr; height: calc(100vh - 57px); }
+.colonne { overflow-y: auto; border-right: 1px solid var(--trait); }
+.filtres { display: grid; gap: 8px; padding: 16px; }
+.ligne { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sources { padding: 0 16px 12px; font-size: 14px; color: var(--discret); }
+.sources .souci { color: var(--rouge); }
+.cachees { margin: 0; padding: 0 16px 12px; font-size: 14px; }
+.cachees button:not(.offre) { padding: 2px 8px; }
+.liste { border-top: 1px solid var(--trait); }
+.liste > li { border-bottom: 1px solid var(--trait); }
+.offre { display: flex; gap: 14px; width: 100%; text-align: left; background: #fff; border: 0; border-left: 5px solid transparent; padding: 12px 14px 12px 11px; cursor: pointer; }
+.offre:hover { background: #f6f9fc; }
+.offre.choisie { border-left-color: var(--jaune); background: #f6f9fc; }
+.note { flex: 0 0 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; font-weight: 700; font-variant-numeric: tabular-nums; }
+.note.haut { background: var(--vert); color: #fff; }
+.note.moyen { background: var(--jaune); color: var(--encre); }
+.note.bas { background: #dde5ed; color: #3d5165; }
+.texte { min-width: 0; display: grid; overflow-wrap: anywhere; }
+.titre.nouvelle { font-weight: 700; }
+.acces { font-size: 14px; }
+.acces.ouvert { color: var(--vert); }
+.acces.autorisation { color: var(--orange); }
+.acces.limite { color: var(--rouge); }
+
+.detail { overflow-y: auto; background: #fff; padding: 28px 36px 48px; overflow-wrap: anywhere; }
+.detail h2 { font-size: 26px; line-height: 1.25; margin: 0; max-width: 28em; }
+.detail h3 { font-size: 17px; margin: 24px 0 8px; }
+.entreprise { margin: 4px 0 20px; font-size: 18px; color: var(--discret); }
+dl { display: flex; flex-wrap: wrap; gap: 12px 32px; margin: 0 0 20px; }
+dt { font-size: 14px; color: var(--discret); }
+dd { margin: 0; font-weight: 600; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.analyse { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 32px; max-width: 900px; }
+.analyse ul:not(.etiquettes) { list-style: disc; padding-left: 20px; }
+.etiquettes { display: flex; flex-wrap: wrap; gap: 6px; }
+.etiquettes li { background: #dff0e7; color: #0f5134; border-radius: 4px; padding: 2px 10px; }
+.description { white-space: pre-line; max-width: 72ch; margin: 0; }
+.origine { color: var(--discret); }
+.retour { display: none !important; }
+
+.page { max-width: 1100px; margin: 0 auto; padding: 24px; }
+.tete { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.etats { display: flex; flex-wrap: wrap; gap: 6px; }
+.etats button.actif.actif { background: var(--marine); color: #fff; border-color: var(--marine); }
+form { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; align-items: end; background: #fff; border: 1px solid var(--trait); border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+label { display: grid; gap: 4px; font-size: 14px; }
+label.large { grid-column: 1 / -1; }
+textarea { font: inherit; color: inherit; padding: 8px 10px; border: 1px solid #8fa3b7; border-radius: 6px; resize: vertical; }
+.suivi { background: #fff; border: 1px solid var(--trait); }
+.suivi > li { display: grid; grid-template-columns: 1fr minmax(180px, 300px) 130px; gap: 16px; align-items: center; padding: 12px 16px; border-left: 5px solid #b8c6d4; }
+.suivi > li + li { border-top: 1px solid var(--trait); }
+.suivi > .vue { border-left-color: var(--jaune); }
+.suivi > .entretien { border-left-color: var(--bleu); }
+.suivi > .acceptee { border-left-color: var(--vert); }
+.suivi > .refusee { border-left-color: var(--rouge); }
+.qui { display: grid; overflow-wrap: anywhere; }
+.lien { margin-left: 8px; }
+.intro { max-width: 65ch; margin-top: 0; }
+.zone { font-size: 18px; margin: 24px 0 8px; }
+.liens { background: #fff; border: 1px solid var(--trait); }
+.liens li + li { border-top: 1px solid var(--trait); }
+.liens a { display: grid; grid-template-columns: 160px 1fr; gap: 16px; padding: 14px 16px; text-decoration: none; color: var(--encre); }
+.liens a:hover { background: #f6f9fc; }
+
+@media (max-width: 800px) {
+  header { padding: 0 12px; }
+  nav button { padding: 10px 8px 8px; }
+  .offres { display: block; height: auto; }
+  .colonne { border-right: 0; }
+  .detail { display: none; padding: 16px; }
+  .detail-ouvert .colonne { display: none; }
+  .detail-ouvert .detail { display: block; }
+  .retour { display: inline-block !important; margin-bottom: 16px; }
+  .page { padding: 16px 12px; }
+  .suivi > li { grid-template-columns: 1fr; gap: 8px; }
+  .liens a { grid-template-columns: 1fr; gap: 0; }
+}

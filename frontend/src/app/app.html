@@ -1,0 +1,227 @@
+<header>
+  <h1>Mes offres</h1>
+  <nav aria-label="Rubriques">
+    <button type="button" [class.actif]="onglet() === 'offres'" (click)="aller('offres')">
+      Offres @if (nouvelles()) { <span class="compte" title="Nouvelles offres">{{ nouvelles() }}</span> }
+    </button>
+    <button type="button" [class.actif]="onglet() === 'candidatures'" (click)="aller('candidatures')">
+      Candidatures <span class="compte neutre">{{ candidatures().length }}</span>
+    </button>
+    <button type="button" [class.actif]="onglet() === 'sites'" (click)="aller('sites')">Autres sites</button>
+    <button type="button" [class.actif]="onglet() === 'profil'" (click)="aller('profil')">Mon profil</button>
+  </nav>
+</header>
+
+@if (erreur()) { <p class="bandeau erreur" role="alert">{{ erreur() }}</p> }
+@if (message()) { <p class="bandeau" role="status">{{ message() }}</p> }
+
+@switch (onglet()) {
+  @case ('offres') {
+    <main class="offres" [class.detail-ouvert]="detailMobile()">
+      <section class="colonne" aria-label="Liste des offres">
+        <div class="filtres">
+          <input type="search" placeholder="Titre, entreprise, compétence" aria-label="Chercher dans les offres"
+                 [ngModel]="recherche()" (ngModelChange)="recherche.set($event)">
+          <div class="ligne">
+            <select aria-label="Accès au poste" [ngModel]="acces()" (ngModelChange)="acces.set($event)">
+              <option value="UTILES">Algérie ou avec visa</option>
+              <option value="">Tous les accès</option>
+              <option value="OUVERT">Accessible depuis l’Algérie</option>
+              <option value="AUTORISATION">Sur place, visa nécessaire</option>
+              <option value="LIMITE">Limité à certains pays</option>
+            </select>
+            <select aria-label="Note minimum" [ngModel]="noteMin()" (ngModelChange)="noteMin.set(+$event)">
+              <option [value]="0">Toutes les notes</option>
+              <option [value]="50">50 et plus</option>
+              <option [value]="70">70 et plus</option>
+            </select>
+          </div>
+          <div class="ligne">
+            <button type="button" class="principal" (click)="actualiser()" [disabled]="lecture()">
+              {{ lecture() ? 'Lecture des sites…' : 'Actualiser' }}
+            </button>
+            <button type="button" (click)="voirRefusees(!refusees())">
+              {{ refusees() ? 'Retour aux offres' : 'Voir les écartées' }}
+            </button>
+          </div>
+        </div>
+
+        @if (resultats().length) {
+          <ul class="sources">
+            @for (r of resultats(); track r.source) {
+              <li [class.souci]="r.etat === 'ERREUR'">
+                <b>{{ r.source }}</b>
+                @switch (r.etat) {
+                  @case ('LUE') { {{ r.ajoutees }} nouvelle{{ r.ajoutees > 1 ? 's' : '' }} }
+                  @case ('ATTENTE') { déjà lu, prochaine lecture à {{ r.prochaineLecture | date: 'HH:mm' }} }
+                  @case ('ERREUR') { ne répond pas, nouvel essai à {{ r.prochaineLecture | date: 'HH:mm' }} }
+                }
+              </li>
+            }
+          </ul>
+        }
+
+        @if (cachees()) {
+          <p class="cachees">{{ cachees() }} offre{{ cachees() > 1 ? 's limitées' : ' limitée' }} à d’autres pays, non affichée{{ cachees() > 1 ? 's' : '' }}.
+            <button type="button" (click)="acces.set('')">Tout afficher</button></p>
+        }
+
+        <ol class="liste">
+          @for (o of visibles(); track o.id) {
+            <li>
+              <button type="button" class="offre" [class.choisie]="o.id === choisieId()" (click)="choisir(o)">
+                <span class="note" [class]="niveau(o.score)" [attr.aria-label]="'Note ' + o.score + ' sur 100'">{{ o.score }}</span>
+                <span class="texte">
+                  <span class="titre" [class.nouvelle]="o.statut === 'NOUVELLE'">{{ o.titre }}</span>
+                  <span class="sous">{{ o.entreprise }}@if (o.lieu) {, {{ o.lieu }}}</span>
+                  <span class="acces" [class]="o.acces.toLowerCase()">{{ nomAcces(o.acces) }}</span>
+                </span>
+              </button>
+            </li>
+          } @empty {
+            <li class="vide">
+              @if (lecture()) { Lecture des sites en cours. Ça peut prendre une minute. }
+              @else if (offres().length) { Aucune offre ne correspond à ces filtres. }
+              @else if (refusees()) { Aucune offre écartée. }
+              @else { Pas d’offre pour le moment. Regarde aussi l’onglet « Autres sites ». }
+            </li>
+          }
+        </ol>
+      </section>
+
+      <section class="detail" aria-label="Détail de l’offre">
+        @if (choisie(); as o) {
+          <button type="button" class="retour" (click)="detailMobile.set(false)">Retour à la liste</button>
+          <h2>{{ o.titre }}</h2>
+          <p class="entreprise">{{ o.entreprise }}</p>
+          <dl>
+            <div><dt>Note</dt><dd>{{ o.score }} sur 100</dd></div>
+            <div><dt>Lieu</dt><dd>{{ o.lieu || 'Non précisé' }}{{ o.teletravail ? ' (télétravail)' : '' }}</dd></div>
+            <div><dt>Accès</dt><dd>{{ nomAcces(o.acces) }}</dd></div>
+            @if (o.salaire) { <div><dt>Salaire</dt><dd>{{ o.salaire }}</dd></div> }
+            @if (o.datePublication) { <div><dt>Publiée</dt><dd>{{ o.datePublication | date: 'd MMMM y' }}</dd></div> }
+          </dl>
+          <div class="actions">
+            @if (!refusees()) {
+              <button type="button" class="principal" (click)="preparationId.set(o.id)">Préparer ma candidature</button>
+            }
+            <a class="bouton" [href]="o.url" target="_blank" rel="noopener">Ouvrir sur {{ o.source }}</a>
+            @if (refusees()) {
+              <button type="button" (click)="remettre(o)">Remettre dans la liste</button>
+            } @else {
+              <button type="button" (click)="postuler(o)">J’ai postulé</button>
+              <button type="button" (click)="ecarter(o)">Écarter</button>
+            }
+          </div>
+          @if (preparationId() === o.id) {
+            <app-preparation [poste]="o.titre" [entreprise]="o.entreprise ?? ''" [lieu]="o.lieu ?? ''" [texte]="o.description"
+                             [url]="o.url" (ferme)="preparationId.set(null)" />
+          }
+          <div class="analyse">
+            <div>
+              <h3>Dans ton CV</h3>
+              <ul class="etiquettes">@for (p of liste(o.pointsForts); track p) { <li>{{ p }}</li> }</ul>
+            </div>
+            @if (o.averifier) {
+              <div>
+                <h3>À vérifier</h3>
+                <ul>@for (p of liste(o.averifier); track p) { <li>{{ p }}</li> }</ul>
+              </div>
+            }
+          </div>
+          <h3>Annonce</h3>
+          <p class="description">{{ o.description }}</p>
+          <p class="origine">Annonce publiée par <a [href]="o.url" target="_blank" rel="noopener">{{ o.source }}</a>.</p>
+        } @else {
+          <p class="vide">Choisis une offre pour voir le détail.</p>
+        }
+      </section>
+    </main>
+  }
+
+  @case ('candidatures') {
+    <main class="page">
+      <div class="tete">
+        <div class="etats" role="group" aria-label="Filtrer par état">
+          <button type="button" [class.actif]="!filtreEtat()" (click)="filtreEtat.set('')">Toutes {{ candidatures().length }}</button>
+          @for (e of etats; track e.code) {
+            <button type="button" [class.actif]="filtreEtat() === e.code" (click)="filtreEtat.set(e.code)">{{ e.nom }} {{ nombre(e.code) }}</button>
+          }
+        </div>
+        <button type="button" class="principal" (click)="formulaire.set(!formulaire())">
+          {{ formulaire() ? 'Fermer' : 'Ajouter une candidature' }}
+        </button>
+      </div>
+
+      @if (formulaire()) {
+        <form (ngSubmit)="ajouter()">
+          <label>Entreprise <input name="entreprise" required maxlength="200" [(ngModel)]="saisie.entreprise"></label>
+          <label>Poste <input name="poste" required maxlength="300" [(ngModel)]="saisie.poste"></label>
+          <label>Ville <input name="ville" maxlength="200" [(ngModel)]="saisie.ville"></label>
+          <label>Site <input name="site" maxlength="100" placeholder="Emploitic, Apec…" [(ngModel)]="saisie.site"></label>
+          <label>Lien de l’annonce <input name="url" type="url" maxlength="1000" placeholder="https://" [(ngModel)]="saisie.url"></label>
+          <label>Date d’envoi <input name="dateEnvoi" type="date" required [(ngModel)]="saisie.dateEnvoi"></label>
+          <button type="submit" class="principal" [disabled]="!saisie.entreprise.trim() || !saisie.poste.trim() || !saisie.dateEnvoi">Enregistrer</button>
+        </form>
+      }
+
+      <ul class="suivi">
+        @for (c of suivies(); track c.id) {
+          <li [class]="c.etat.toLowerCase()">
+            <div class="qui">
+              <strong>{{ c.entreprise }}</strong>
+              <span>{{ c.poste }}@if (c.ville) {, {{ c.ville }}}</span>
+              <span class="sous">
+                {{ c.dateEnvoi | date: 'd MMMM y' }}@if (c.site) {, {{ c.site }}}
+                @if (c.url) { <a class="lien" [href]="c.url" target="_blank" rel="noopener">Voir l’annonce</a> }
+              </span>
+            </div>
+            <input class="remarque" [attr.aria-label]="'Remarque pour ' + c.entreprise" placeholder="Remarque" maxlength="2000"
+                   [value]="c.note ?? ''" (change)="modifier(c, { note: $any($event.target).value })">
+            <select [attr.aria-label]="'État pour ' + c.entreprise" [ngModel]="c.etat" (ngModelChange)="modifier(c, { etat: $event })">
+              @for (e of etats; track e.code) { <option [value]="e.code">{{ e.nom }}</option> }
+            </select>
+          </li>
+        } @empty { <li class="vide">Aucune candidature ici.</li> }
+      </ul>
+    </main>
+  }
+
+  @case ('sites') {
+    <main class="page">
+      <p class="intro">Le programme ne lit pas ces sites automatiquement. Ouvre la recherche, postule, puis ajoute la candidature dans ton suivi.</p>
+
+      <h2 class="zone">Préparer une candidature pour une offre d’un autre site</h2>
+      @if (!autrePrete()) {
+        <form (ngSubmit)="autrePrete.set(true)">
+          <label>Poste <input name="poste" required maxlength="300" [(ngModel)]="autre.poste"></label>
+          <label>Entreprise <input name="entreprise" maxlength="200" [(ngModel)]="autre.entreprise"></label>
+          <label>Ville ou pays <input name="lieu" maxlength="200" [(ngModel)]="autre.lieu"></label>
+          <label>Lien de l’annonce <input name="url" type="url" maxlength="1000" placeholder="https://" [(ngModel)]="autre.url"></label>
+          <label class="large">Texte de l’annonce <textarea name="texte" rows="5" maxlength="20000" placeholder="Colle le texte de l’annonce : la lettre reprend les compétences de ton CV qui y sont citées." [(ngModel)]="autre.texte"></textarea></label>
+          <button type="submit" class="principal" [disabled]="!autre.poste.trim() || !lienCorrect(autre.url)">Préparer ma candidature</button>
+        </form>
+      } @else {
+        <p><strong>{{ autre.poste }}</strong>{{ autre.entreprise ? ', ' + autre.entreprise : '' }}</p>
+        <app-preparation [poste]="autre.poste" [entreprise]="autre.entreprise" [lieu]="autre.lieu" [texte]="autre.texte"
+                         [url]="autre.url.trim()" (ferme)="autrePrete.set(false)" />
+        <p><button type="button" (click)="suivreAutre()">J’ai postulé, ajouter au suivi</button></p>
+      }
+
+      @for (z of zones; track z) {
+        <h2 class="zone">{{ z }}</h2>
+        <ul class="liens">
+          @for (s of sites; track s.url) {
+            @if (s.zone === z) {
+              <li><a [href]="s.url" target="_blank" rel="noopener"><strong>{{ s.nom }}</strong><span>{{ s.texte }}</span></a></li>
+            }
+          }
+        </ul>
+      }
+    </main>
+  }
+
+  @case ('profil') {
+    <main class="page"><app-mon-profil /></main>
+  }
+}

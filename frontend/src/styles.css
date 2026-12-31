@@ -1,0 +1,17 @@
+:root {
+  --encre: #12263a;
+  --discret: #52667a;
+  --marine: #12355b;
+  --bleu: #1b64b0;
+  --fond: #edf2f7;
+  --trait: #cdd8e3;
+  --jaune: #ffc857;
+  --vert: #18744a;
+  --orange: #96560a;
+  --rouge: #a8322d;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fond); color: var(--encre); font: 16px/1.5 "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--jaune); outline-offset: 2px; box-shadow: 0 0 0 2px var(--marine); }

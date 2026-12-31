@@ -1,0 +1,34 @@
+{
+  "anneesExperience": 5,
+  "paysAcceptes": ["algeria", "algérie", "algerie", "algiers", "alger", "blida"],
+  "motsAllemandInterdits": true,
+  "competences": [
+    {"nom": "Java", "motif": "java(?!\\s*script)", "points": 25},
+    {"nom": "Spring Boot", "motif": "spring", "points": 15},
+    {"nom": "Angular", "motif": "angular", "points": 10},
+    {"nom": "JPA / Hibernate", "motif": "jpa|hibernate", "points": 5},
+    {"nom": "SQL", "motif": "sql|mysql|sql server|t-sql", "points": 4},
+    {"nom": "API REST", "motif": "rest|restful|apis?", "points": 3},
+    {"nom": "Docker", "motif": "docker", "points": 3},
+    {"nom": "TypeScript", "motif": "typescript", "points": 3},
+    {"nom": "CI/CD", "motif": "ci/cd|github actions|ci-cd", "points": 2},
+    {"nom": "JUnit / Mockito", "motif": "junit|mockito", "points": 2},
+    {"nom": "OAuth2 / JWT", "motif": "oauth2?|jwt", "points": 2},
+    {"nom": "JSF / PrimeFaces", "motif": "jsf|primefaces", "points": 2},
+    {"nom": "Flutter", "motif": "flutter", "points": 1}
+  ],
+  "technosAbsentes": [
+    {"nom": "JSP / Servlets", "motif": "jsp|servlets?"},
+    {"nom": "Kubernetes", "motif": "kubernetes|k8s"},
+    {"nom": "AWS", "motif": "aws"},
+    {"nom": "Azure", "motif": "azure"},
+    {"nom": "GCP", "motif": "gcp|google cloud"},
+    {"nom": "Kafka", "motif": "kafka"},
+    {"nom": "React", "motif": "react|react\\.js"},
+    {"nom": "Python", "motif": "python"},
+    {"nom": "Kotlin", "motif": "kotlin"},
+    {"nom": "PostgreSQL", "motif": "postgresql|postgres"},
+    {"nom": "Oracle", "motif": "oracle"},
+    {"nom": "MongoDB", "motif": "mongodb"}
+  ]
+}

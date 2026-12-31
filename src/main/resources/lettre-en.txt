@@ -1,0 +1,15 @@
+Hello,
+
+{intro}
+
+[Describe your experience here in two or three sentences.]
+
+{lieu}
+
+I would be glad to discuss this position with you.
+
+[First name Last name]
+---
+I live in the country where the job is based.
+---
+I am open to remote work or relocation.
